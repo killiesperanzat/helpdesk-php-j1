@@ -2,11 +2,18 @@
 
 abstract class User
 {
+    protected int $id;
+    protected string $name;
+    protected string $email;
+
     public function __construct(
-        protected int $id,
-        protected string $name,
-        protected string $email
+        int $id,
+        string $name,
+        string $email
     ) {
+        $this->id = $id;
+        $this->name = $name;
+        $this->email = $email;
     }
 
     public function getId(): int
@@ -26,7 +33,7 @@ abstract class User
 
     public function getDisplayName(): string
     {
-        return $this->name . ' (' . $this->email . ')';
+        return $this->name . ' - ' . $this->email;
     }
 
     abstract public function getRole(): string;
