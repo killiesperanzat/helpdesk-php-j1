@@ -1,15 +1,11 @@
 <?php
 
-require_once __DIR__ . '/../src/Entity/User.php';
-require_once __DIR__ . '/../src/Entity/Technician.php';
-require_once __DIR__ . '/../src/Entity/Comment.php';
-require_once __DIR__ . '/../src/Entity/Ticket.php';
+require_once __DIR__ . '/../src/Entite/User.php';
+require_once __DIR__ . '/../src/Entite/Technician.php';
+require_once __DIR__ . '/../src/Entite/Comment.php';
+require_once __DIR__ . '/../src/Entite/Ticket.php';
 require_once __DIR__ . '/../src/Priority.php';
 
-use App\Entity\User;
-use App\Entity\Technician;
-use App\Entity\Comment;
-use App\Entity\Ticket;
 
 $user = new User('Alice');
 $technician = new Technician('Bob');

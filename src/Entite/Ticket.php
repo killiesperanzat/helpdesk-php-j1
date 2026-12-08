@@ -1,11 +1,5 @@
 <?php
 
-namespace App\Entity;
-
-use DateTimeImmutable;
-use InvalidArgumentException;
-use Priority;
-
 require_once __DIR__ . '/../Priority.php';
 require_once __DIR__ . '/User.php';
 require_once __DIR__ . '/Technician.php';
@@ -20,8 +14,6 @@ class Ticket
     private string $status;
     private DateTimeImmutable $createdAt;
     private User $creator;
-    private ?Technician $assignedTechnician = null;
-    private array $comments = [];
 
     public function __construct(
         int $id,
@@ -36,8 +28,8 @@ class Ticket
         $this->description = $description;
         $this->priority = $priority;
         $this->status = $status;
-        $this->createdAt = new DateTimeImmutable();
-        $this->creator = $creator;       
+        $this->createdAt = new DateTimeImmutable();   
+        $this->creator = $creator;    
     }
 
     public function display(): void

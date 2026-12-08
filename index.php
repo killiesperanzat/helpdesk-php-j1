@@ -1,11 +1,9 @@
 <?php
 
 require_once __DIR__ . '/src/Priority.php';
-require_once __DIR__ . '/src/Entity/Ticket.php';
+require_once __DIR__ . '/src/Entite/Ticket.php';
 
-use App\Entity\Ticket;
-
-echo "=== CREATION DES TICKETS ===\n\n";
+echo "--- CREATION DES TICKETS ---\n\n";
 
 $ticket1 = new Ticket(
     1,

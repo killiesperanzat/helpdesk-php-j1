@@ -1,7 +1,5 @@
 <?php
 
-namespace App\Entity;
-
 class Comment
 {
     public function __construct(
