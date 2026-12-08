@@ -75,8 +75,6 @@ Sécurité des données
 Plusieurs difficultés ont été rencontrées avant et pendant le développement :
 
 - Compréhension de l’installation, qui concernait Linux et non une page web (Wamp et localhost), ainsi que des difficultés à installer les outils et à savoir où placer le dossier du TP.
-- Compréhension du fonctionnement des constructeurs et de l’instanciation des objets.
-- Compréhension de la différence entre les propriétés publiques et privées, ainsi que de leur utilisation dans le code.
 - Mise en place de l’encapsulation et utilisation des getters. Les modifications apportées à l’ensemble du code m’ont fait perdre le fil des lignes et des fichiers.
 - Compréhension du passage d’une priorité représentée par une chaîne de caractères à un objet `Priority` mais aussi `newPriority` et les `get()`.
 - Mise en œuvre des propriétés `readonly`.
