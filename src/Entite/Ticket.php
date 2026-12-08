@@ -4,8 +4,9 @@ require_once __DIR__ . '/../Priority.php';
 require_once __DIR__ . '/User.php';
 require_once __DIR__ . '/Technician.php';
 require_once __DIR__ . '/Comment.php';
+require_once __DIR__ . '/../Contract/NotifiableInterface.php';
 
-class Ticket
+class Ticket implements NotifiableInterface
 {
     private readonly int $id;
     private string $title;
@@ -121,4 +122,9 @@ class Ticket
         return $this->comments;
     }
 
+    public function getNotificationMessage(): string
+    {
+        return 'Le ticket #' . $this->id . ' "' . $this->title . '" est actuellement ' .
+        $this->status . '.';
+    }
 }
