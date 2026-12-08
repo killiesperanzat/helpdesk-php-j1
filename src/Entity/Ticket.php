@@ -3,11 +3,13 @@
 namespace App\Entity;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use Priority;
 
 require_once __DIR__ . '/../Priority.php';
-
-use App\Entity\Ticket;
+require_once __DIR__ . '/User.php';
+require_once __DIR__ . '/Technician.php';
+require_once __DIR__ . '/Comment.php';
 
 class Ticket
 {
@@ -17,13 +19,17 @@ class Ticket
     private Priority $priority;
     private string $status;
     private DateTimeImmutable $createdAt;
+    private User $creator;
+    private ?Technician $assignedTechnician = null;
+    private array $comments = [];
 
     public function __construct(
         int $id,
         string $title,
         string $description,
         Priority $priority,
-        string $status
+        string $status,
+        User $creator
     ) {
         $this->id = $id;
         $this->title = $title;
@@ -31,6 +37,7 @@ class Ticket
         $this->priority = $priority;
         $this->status = $status;
         $this->createdAt = new DateTimeImmutable();
+        $this->creator = $creator;       
     }
 
     public function display(): void
@@ -91,4 +98,35 @@ class Ticket
     {
         return $this->createdAt->format('d/m/Y H:i');
     }
+
+    public function getCreator(): User 
+    {
+        return $this->creator;
+    }
+
+    public function assignTo(Technician $technician): void
+    {
+        $this->assignedTechnician = $technician;
+    } 
+
+    public function getAssignedTechnician(): ?Technician
+    {
+        return $this->assignedTechnician;
+    }
+
+    public function unassign(): void
+    {
+        $this->assignedTechnician = null;
+    }
+
+    public function addComment(Comment $comment): void
+    {
+        $this->comments[] = $comment;
+    }
+
+    public function getComments(): array
+    {
+        return $this->comments;
+    }
+
 }

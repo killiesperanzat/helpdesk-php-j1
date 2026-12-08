@@ -81,3 +81,6 @@ Plusieurs difficultés ont été rencontrées avant et pendant le développement
 - Résolution d’erreurs de syntaxe et de typage lors des différents tests.
 
 Difficultés à suivre les critères d’évaluation et à effectuer des commits réguliers. Git est encore nouveau pour moi et je n’ai pas l’habitude de faire des commits au fur et à mesure, ce qui a compliqué le suivi du travail. J'ai l'habitude de commit des projets finis. J’ai passé une heure à tout installer en cours et je n’ai pu avancer que jusqu’à la partie 1, activité 3. Pour rendre le travail dans les délais, j’ai travaillé chez moi de 18 h à 1h du matin. Enfin, le cours manquait de petits exemples pour le TP,  j’ai donc dû faire des recherches sur Internet.
+
+### Jour 2
+
