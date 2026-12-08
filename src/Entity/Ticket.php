@@ -1,0 +1,94 @@
+<?php
+
+namespace App\Entity;
+
+use DateTimeImmutable;
+use Priority;
+
+require_once __DIR__ . '/../Priority.php';
+
+use App\Entity\Ticket;
+
+class Ticket
+{
+    private readonly int $id;
+    private string $title;
+    private string $description;
+    private Priority $priority;
+    private string $status;
+    private DateTimeImmutable $createdAt;
+
+    public function __construct(
+        int $id,
+        string $title,
+        string $description,
+        Priority $priority,
+        string $status
+    ) {
+        $this->id = $id;
+        $this->title = $title;
+        $this->description = $description;
+        $this->priority = $priority;
+        $this->status = $status;
+        $this->createdAt = new DateTimeImmutable();
+    }
+
+    public function display(): void
+    {
+        echo "ID : " . $this->id . "\n";
+        echo "Titre : " . $this->title . "\n";
+        echo "Description : " . $this->description . "\n";
+        echo "Priorité : " . $this->priority->getValue() . "\n";
+        echo "Statut : " . $this->status . "\n";
+        echo "Date : " . $this->getFormattedCreationDate() . "\n";
+    }
+
+    public function changeTitle(string $newTitle): void
+    {
+        if (trim($newTitle) === '') {
+            throw new InvalidArgumentException('Titre invalide.');
+        }
+
+        $this->title = $newTitle;
+    }
+
+    public function changePriority(Priority $newPriority): void
+    {
+        $this->priority = $newPriority;
+    }
+
+    public function close(): void
+    {
+        $this->status = "ferme";
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
+    }
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function getPriority(): Priority
+    {
+        return $this->priority;
+    }
+
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getCreatedAt(): DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+    public function getFormattedCreationDate(): string
+    {
+        return $this->createdAt->format('d/m/Y H:i');
+    }
+}
