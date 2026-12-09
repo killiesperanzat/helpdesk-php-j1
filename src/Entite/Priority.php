@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Entite;
+
 class Priority {
     private string $value;
 

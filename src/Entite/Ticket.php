@@ -1,12 +1,15 @@
 <?php
 
-require_once __DIR__ . '/../Priority.php';
+namespace App\Entite;
+
+require_once __DIR__ . '/Priority.php';
 require_once __DIR__ . '/User.php';
 require_once __DIR__ . '/Technician.php';
 require_once __DIR__ . '/Comment.php';
 require_once __DIR__ . '/../Contract/NotifiableInterface.php';
 
-namespace App\Entities;
+use DateTimeImmutable;
+use App\Contract\NotifiableInterface;
 
 class Ticket implements NotifiableInterface
 {

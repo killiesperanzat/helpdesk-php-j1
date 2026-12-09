@@ -1,5 +1,9 @@
 <?php
 
+namespace App\Entite;
+
+require_once __DIR__ . '/User.php';
+
 class Technician extends User
 {
     private string $speciality;

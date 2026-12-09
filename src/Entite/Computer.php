@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Entite;
+
 class Computer
 {
     private int $id;
