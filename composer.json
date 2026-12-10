@@ -1,0 +1,13 @@
+{
+"name":"ipssi/helpdesk",
+"description": "Application HelpdeskPHPPOO",
+"type":"project",
+"autoload": {
+"psr-4":{
+"App\\":"src/"
+}
+},
+"require":{
+"php":"^8.4"
+}
+}

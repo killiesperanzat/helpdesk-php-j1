@@ -1,9 +1,25 @@
 <?php
 
-require_once __DIR__ . '/src/Priority.php';
-require_once __DIR__ . '/src/Entite/Ticket.php';
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use App\Repositories\InMemoryTicketRepository;
+use App\Services\TicketService;
+use App\Controllers\TicketController;
+use App\Entite\Client;
+use App\Entite\Ticket;
+use App\Entite\Priority;
+
+$repository = new InMemoryTicketRepository();
+$service = new TicketService($repository);
+$controller = new TicketController($service);
 
 echo "--- CREATION DES TICKETS ---\n\n";
+
+$client = new Client(
+    1,
+    'Marinette Avinion',
+    'marinette@gmail.com'
+);
 
 $ticket1 = new Ticket(
     1,
@@ -11,7 +27,7 @@ $ticket1 = new Ticket(
     'L ordinateur reste bloqué sur un écran noir',
     new Priority('haute'),
     'ouvert',
-    '07/12/2026'
+    $client
 );
 
 $ticket2 = new Ticket(
@@ -20,7 +36,7 @@ $ticket2 = new Ticket(
     'La connexion est instable',
     new Priority('normale'),
     'ouvert',
-    '07/12/2026'
+    $client
 );
 
 $ticket3 = new Ticket(
@@ -29,10 +45,20 @@ $ticket3 = new Ticket(
     'Impossible de se connecter à Outlook',
     new Priority('critique'),
     'ouvert',
-    '07/12/2026'
+    $client
 );
 
+$controller->create($ticket1);
+$controller->create($ticket2);
+$controller->create($ticket3);
+
 echo "\n--- TEST priorité valide ---\n";
+
+echo "\n--- LISTE DES TICKETS ---\n";
+
+foreach ($controller->index() as $ticket) {
+    echo $ticket->getId() . ' - ' . $ticket->getTitle() . "\n";
+}
 
 $ticket3->changePriority(
     new Priority('critique')
@@ -57,7 +83,13 @@ $ticket2->changePriority(
 );
 $ticket3->changeTitle('Messagerie Outlook inaccessible');
 
-$ticket1->close();
+$controller->close($ticket1->getId());
+
+echo "\n--- TEST DEUXIEME FERMETURE ---\n";
+
+var_dump(
+    $controller->close($ticket1->getId())
+);
 
 echo "\n--- ETAT FINAL ---\n\n";
 
