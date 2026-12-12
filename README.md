@@ -16,7 +16,15 @@ Version de PHP utilisée : 8.4
 
 ### Commande pour exécuter le projet :
 
-Mon terminal et Wamp n’étant pas installés au même endroit, j’ai utilisé PowerShell avec la commande suivante : `C:\\wamp64\\bin\\php\\php8.4.28\\php.exe index.php`
+Mon terminal et Wamp n’étant pas installés au même endroit, j’ai utilisé le terminal de vs code avec la commande/chemin suivante : 
+PS C:\wamp64\www\healpdesk
+
+Et pour la page web avec Wamp :
+localhost/helpdesk
+
+pour MySQL
+user : 'root'
+password : ''
 
 # ----------- Jour 1 -----------
 
