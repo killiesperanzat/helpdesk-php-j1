@@ -6,13 +6,21 @@ use App\Entite\Ticket;
 
 interface TicketRepositoryInterface
 {
+    public function create(Ticket $ticket): Ticket;
+
+    public function save(Ticket $ticket): Ticket;
+
+    public function findById(int $id): ?Ticket;
+
+    /**
+     * @return Ticket[]
+     */
     public function findAll(): array;
 
-    public function findById(int $id): ?array;
-
+    /**
+     * @return Ticket[]
+     */
     public function findByUserId(int $userId): array;
-
-    public function create(Ticket $ticket): int;
 
     public function update(Ticket $ticket): bool;
 

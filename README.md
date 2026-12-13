@@ -12,7 +12,7 @@ Le projet permet de créer, de modifier et de gérer des tickets d’incident, t
 - Terminal/PowerShell
 - VS Code comme éditeur de code
 
-Version de PHP utilisée : 8.4
+Version de PHP utilisée : 8.4.28
 
 ### Commande pour exécuter le projet :
 
@@ -173,8 +173,8 @@ localhost/helpdesk/site/connexion.php
 Redirection vers : localhost/helpdesk/site/formulaire-ticket.php
 
 Connexion test :
-$email = test@example.com
-$password = Test1234!
+email = test@example.com
+password = Test1234!
 
 ### Fonctionnalités réalisées
 
@@ -199,3 +199,25 @@ exemple : php tests/test-auth.php
 
 ### Difficultés rencontrées
 Erreurs de syntaxe et modification long terme du meme projet et TP beaucoup trop long on se perd facilement j'ai un peu abondonnée un moment, ce que je n'ai pas pu faire : les jetons CSRF, les utilisateurs user technicien et administrateu et une déconnexion
+
+# ----------- Jour 5 -----------
+
+### Commande pour exécuter le projet :
+Site :
+localhost/helpdesk/site/connexion.php
+Redirection vers : localhost/helpdesk/site/formulaire-ticket.php
+
+Connexion test :
+email = test@example.com
+password = Test1234!
+
+### Fonctionnalités réalisées
+
+- recette-j5.md
+
+### Difficultés rencontrées
+Erreurs de syntaxe et modification à long terme du même projet. 
+
+Le TP est bien, mais les consignes ne sont pas assez explicites : j’ai l’impression qu’il faut déjà avoir fait du PHP alors qu’on débute. Le projet est aussi très lourd à réaliser en une semaine, même avec deux jours de travail. Honnêtement, j’ai abandonné vers la fin du TP4, au début du TP5. J’ai oublié beaucoup de choses qui n’étaient pas précisées dans le TP, et probablement pas non plus dans le cours. Je trouvais que tout était assez mélangé et je ne m’y retrouvais pas du tout ; ça me prenait des heures. C’était un peu décourageant…
+
+Il y avait aussi le fait que la suite du TP se trouvait dans le TP suivant ou dans les parties complémentaires ou avancées (non obligatoires pour le rendu), que je trouvais mieux expliquées et utiles pour poser les bases du TP suivant…

@@ -1,9 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Controllers;
 
-use App\Services\TicketService;
 use App\Entite\Ticket;
+use App\Services\TicketService;
 
 class TicketController
 {
@@ -29,6 +31,12 @@ class TicketController
 
     public function close(int $id): bool
     {
-        return $this->ticketService->closeTicket($id);
+        $ticket = $this->ticketService->getTicket($id);
+
+        if ($ticket === null) {
+            return false;
+        }
+
+        return $this->ticketService->closeTicket($ticket);
     }
 }

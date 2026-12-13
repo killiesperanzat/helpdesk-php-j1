@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use App\Repositories\InMemoryTicketRepository;
-use App\Services\TicketService;
 use App\Controllers\TicketController;
 use App\Entite\Client;
-use App\Entite\Ticket;
 use App\Entite\Priority;
+use App\Entite\Ticket;
+use App\Repositories\InMemoryTicketRepository;
+use App\Services\TicketService;
 
 $repository = new InMemoryTicketRepository();
 $service = new TicketService($repository);
@@ -24,8 +26,8 @@ $client = new Client(
 $ticket1 = new Ticket(
     1,
     'Ordinateur ne démarre plus',
-    'L ordinateur reste bloqué sur un écran noir',
-    new Priority('haute'),
+    "L'ordinateur reste bloqué sur un écran noir.",
+    new Priority('high'),
     'ouvert',
     $client
 );
@@ -33,8 +35,8 @@ $ticket1 = new Ticket(
 $ticket2 = new Ticket(
     2,
     'Problème de connexion Wi-Fi',
-    'La connexion est instable',
-    new Priority('normale'),
+    'La connexion est instable.',
+    new Priority('normal'),
     'ouvert',
     $client
 );
@@ -42,8 +44,8 @@ $ticket2 = new Ticket(
 $ticket3 = new Ticket(
     3,
     'Accès à la messagerie impossible',
-    'Impossible de se connecter à Outlook',
-    new Priority('critique'),
+    "Impossible de se connecter à Outlook.",
+    new Priority('urgent'),
     'ouvert',
     $client
 );
@@ -52,7 +54,7 @@ $controller->create($ticket1);
 $controller->create($ticket2);
 $controller->create($ticket3);
 
-echo "\n--- TEST priorité valide ---\n";
+echo "\n--- TEST PRIORITÉ VALIDE ---\n";
 
 echo "\n--- LISTE DES TICKETS ---\n";
 
@@ -61,11 +63,14 @@ foreach ($controller->index() as $ticket) {
 }
 
 $ticket3->changePriority(
-    new Priority('critique')
+    new Priority('urgent')
 );
-echo $ticket3->getPriority()->getValue() . "\n";
 
-echo "\n--- ETAT INITIAL ---\n\n";
+echo 'Priorité du ticket 3 : '
+    . $ticket3->getPriority()->getValue()
+    . "\n";
+
+echo "\n--- ÉTAT INITIAL ---\n\n";
 
 $ticket1->display();
 echo "\n";
@@ -79,19 +84,22 @@ echo "\n";
 echo "\n--- MODIFICATIONS ---\n";
 
 $ticket2->changePriority(
-    new Priority('haute')
+    new Priority('high')
 );
-$ticket3->changeTitle('Messagerie Outlook inaccessible');
+
+$ticket3->changeTitle(
+    'Messagerie Outlook inaccessible'
+);
 
 $controller->close($ticket1->getId());
 
-echo "\n--- TEST DEUXIEME FERMETURE ---\n";
+echo "\n--- TEST DEUXIÈME FERMETURE ---\n";
 
 var_dump(
     $controller->close($ticket1->getId())
 );
 
-echo "\n--- ETAT FINAL ---\n\n";
+echo "\n--- ÉTAT FINAL ---\n\n";
 
 $ticket1->display();
 echo "\n";

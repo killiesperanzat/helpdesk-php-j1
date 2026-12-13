@@ -6,36 +6,84 @@ use App\Entite\Ticket;
 
 class InMemoryTicketRepository implements TicketRepositoryInterface
 {
+    /**
+     * @var array<int, Ticket>
+     */
     private array $tickets = [];
 
-    public function save(Ticket $ticket): Ticket
+    public function create(Ticket $ticket): Ticket
     {
-        $this->tickets[$ticket->getId()] = $ticket;
+        $id = $ticket->getId();
+
+        if (isset($this->tickets[$id])) {
+            throw new \RuntimeException(
+                "Un ticket avec l'identifiant {$id} existe déjà."
+            );
+        }
+
+        $this->tickets[$id] = $ticket;
 
         return $ticket;
     }
 
-    public function findById(int $id): ?Ticket
+    /**
+     * Alias conservé si votre application utilise déjà save().
+     */
+    public function save(Ticket $ticket): Ticket
     {
-        if (isset($this->tickets[$id])) {
-            return $this->tickets[$id];
-        }
-
-        return null;
+        return $this->create($ticket);
     }
 
+    public function findById(int $id): ?Ticket
+    {
+        return $this->tickets[$id] ?? null;
+    }
+
+    /**
+     * @return Ticket[]
+     */
     public function findAll(): array
     {
-        return $this->tickets;
+        return array_values($this->tickets);
+    }
+
+    /**
+     * @return Ticket[]
+     */
+    public function findByUserId(int $userId): array
+    {
+        $tickets = [];
+
+        foreach ($this->tickets as $ticket) {
+            if ($ticket->getUserId() === $userId) {
+                $tickets[] = $ticket;
+            }
+        }
+
+        return $tickets;
+    }
+
+    public function update(Ticket $ticket): bool
+    {
+        $id = $ticket->getId();
+
+        if (!isset($this->tickets[$id])) {
+            return false;
+        }
+
+        $this->tickets[$id] = $ticket;
+
+        return true;
     }
 
     public function delete(int $id): bool
     {
-        if (isset($this->tickets[$id])) {
-            unset($this->tickets[$id]);
-            return true;
+        if (!isset($this->tickets[$id])) {
+            return false;
         }
 
-        return false;
+        unset($this->tickets[$id]);
+
+        return true;
     }
 }
