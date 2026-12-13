@@ -2,15 +2,19 @@
 
 namespace App\Entite;
 
-class Priority {
+use InvalidArgumentException;
+
+class Priority
+{
     private string $value;
 
-    public function __construct(string $value) {
+    public function __construct(string $value)
+    {
         $allowedPriorities = [
-            'basse',
-            'normale',
-            'haute',
-            'critique'
+            'low',
+            'normal',
+            'high',
+            'urgent'
         ];
 
         if (!in_array($value, $allowedPriorities, true)) {
@@ -22,11 +26,13 @@ class Priority {
         $this->value = $value;
     }
 
-    public function getValue(): string {
+    public function getValue(): string
+    {
         return $this->value;
     }
 
-    public function equals(Priority $priority): bool {
+    public function equals(Priority $priority): bool
+    {
         return $this->value === $priority->getValue();
     }
 }

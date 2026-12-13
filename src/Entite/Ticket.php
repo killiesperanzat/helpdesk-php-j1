@@ -2,14 +2,9 @@
 
 namespace App\Entite;
 
-require_once __DIR__ . '/Priority.php';
-require_once __DIR__ . '/User.php';
-require_once __DIR__ . '/Technician.php';
-require_once __DIR__ . '/Comment.php';
-require_once __DIR__ . '/../Contract/NotifiableInterface.php';
-
 use DateTimeImmutable;
 use App\Contract\NotifiableInterface;
+use InvalidArgumentException;
 
 class Ticket implements NotifiableInterface
 {
@@ -20,6 +15,13 @@ class Ticket implements NotifiableInterface
     private string $status;
     private DateTimeImmutable $createdAt;
     private User $creator;
+
+    private ?Technician $assignedTechnician = null;
+
+    /**
+     * @var Comment[]
+     */
+    private array $comments = [];
 
     public function __construct(
         int $id,
@@ -34,8 +36,8 @@ class Ticket implements NotifiableInterface
         $this->description = $description;
         $this->priority = $priority;
         $this->status = $status;
-        $this->createdAt = new DateTimeImmutable();   
-        $this->creator = $creator;    
+        $this->createdAt = new DateTimeImmutable();
+        $this->creator = $creator;
     }
 
     public function display(): void
@@ -51,7 +53,9 @@ class Ticket implements NotifiableInterface
     public function changeTitle(string $newTitle): void
     {
         if (trim($newTitle) === '') {
-            throw new InvalidArgumentException('Titre invalide.');
+            throw new InvalidArgumentException(
+                'Titre invalide.'
+            );
         }
 
         $this->title = $newTitle;
@@ -64,7 +68,7 @@ class Ticket implements NotifiableInterface
 
     public function close(): void
     {
-        $this->status = "ferme";
+        $this->status = 'closed';
     }
 
     public function getId(): int
@@ -75,6 +79,11 @@ class Ticket implements NotifiableInterface
     public function getTitle(): string
     {
         return $this->title;
+    }
+
+    public function getDescription(): string
+    {
+        return $this->description;
     }
 
     public function getPriority(): Priority
@@ -97,15 +106,21 @@ class Ticket implements NotifiableInterface
         return $this->createdAt->format('d/m/Y H:i');
     }
 
-    public function getCreator(): User 
+    public function getCreator(): User
     {
         return $this->creator;
     }
 
-    public function assignTo(Technician $technician): void
+    public function getUserId(): int
     {
+        return $this->creator->getId();
+    }
+
+    public function assignTo(
+        Technician $technician
+    ): void {
         $this->assignedTechnician = $technician;
-    } 
+    }
 
     public function getAssignedTechnician(): ?Technician
     {
@@ -117,8 +132,9 @@ class Ticket implements NotifiableInterface
         $this->assignedTechnician = null;
     }
 
-    public function addComment(Comment $comment): void
-    {
+    public function addComment(
+        Comment $comment
+    ): void {
         $this->comments[] = $comment;
     }
 
@@ -129,7 +145,12 @@ class Ticket implements NotifiableInterface
 
     public function getNotificationMessage(): string
     {
-        return 'Le ticket #' . $this->id . ' "' . $this->title . '" est actuellement ' .
-        $this->status . '.';
+        return 'Le ticket #' .
+            $this->id .
+            ' "' .
+            $this->title .
+            '" est actuellement ' .
+            $this->status .
+            '.';
     }
 }
