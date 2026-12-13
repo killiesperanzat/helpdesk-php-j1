@@ -164,3 +164,38 @@ exemple : php tests/test-repository.php
 
 ### Difficultés rencontrées
 Erreurs de syntaxe et modification long terme du meme projet 
+
+# ----------- Jour 4 -----------
+
+### Commande pour exécuter le projet :
+Site :
+localhost/helpdesk/site/connexion.php
+Redirection vers : localhost/helpdesk/site/formulaire-ticket.php
+
+Connexion test :
+$email = test@example.com
+$password = Test1234!
+
+### Fonctionnalités réalisées
+
+- schéma sql
+- connexion PDO
+- Ticket repository
+- Ticket Service
+- User repository
+
+### Tests disponibles et mode d'exécution
+
+Les tests sont disponibles dans le dossier `tests` et sont les suivants :
+
+- test-auth.php
+- test-session.php
+- test-ticket-repository.php
+- test-ticket-service.php
+- test-user-repository.php
+
+Exécuter un test avec la commande :
+exemple : php tests/test-auth.php
+
+### Difficultés rencontrées
+Erreurs de syntaxe et modification long terme du meme projet et TP beaucoup trop long on se perd facilement j'ai un peu abondonnée un moment, ce que je n'ai pas pu faire : les jetons CSRF, les utilisateurs user technicien et administrateu et une déconnexion
